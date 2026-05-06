@@ -35,20 +35,40 @@ The helper binary will be at:
 target/debug/fff-emacs-helper
 ```
 
-## Test
+## Install
 
-```bash
-cargo test
-emacs --batch -Q -L lisp -L test -l test/fff-test.el -f ert-run-tests-batch-and-exit
-emacs --batch -Q -L lisp -f batch-byte-compile lisp/fff.el lisp/fff-consult.el
-```
-
-## Emacs Setup
+Build or install the helper binary separately, then make sure `fff-emacs-helper`
+is on `exec-path`. If the helper lives somewhere else, set `fff-helper-program`
+to its absolute path instead. Proper package manager support coming soon.
 
 ```elisp
-(add-to-list 'load-path "/Users/chris/src/fff-emacs/lisp")
-(setq fff-helper-program "/Users/chris/src/fff-emacs/target/debug/fff-emacs-helper")
+;; straight.el
+(straight-use-package
+ '(fff :type git
+       :host github
+       :repo "cbeck527/fff-emacs"
+       :files ("lisp/*.el")))
+
+(setq fff-helper-program "fff-emacs-helper")
 (require 'fff-consult)
+
+;; elpaca
+(elpaca
+    (fff :host github
+         :repo "cbeck527/fff-emacs"
+         :files ("lisp/*.el"))
+  (setq fff-helper-program "fff-emacs-helper")
+  (require 'fff-consult))
+
+
+;; Elpaca w/ use-package
+(use-package fff-consult
+  :ensure (fff :host github
+               :repo "cbeck527/fff-emacs"
+               :files ("lisp/*.el"))
+  :demand t
+  :config
+  (setq fff-helper-program "fff-emacs-helper"))
 ```
 
 Then run:
@@ -88,6 +108,14 @@ handled by Consult.
 Grep results are grouped by file like `consult-ripgrep`. Each row shows
 `line:content`, line numbers use Consult's line-number face, and content
 matches use precise ranges returned by the helper.
+
+## Test
+
+```bash
+cargo test
+emacs --batch -Q -L lisp -L test -l test/fff-test.el -f ert-run-tests-batch-and-exit
+emacs --batch -Q -L lisp -f batch-byte-compile lisp/fff.el lisp/fff-consult.el
+```
 
 ## Troubleshooting
 

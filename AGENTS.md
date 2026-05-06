@@ -4,6 +4,16 @@ This repository is a prototype Emacs package for integrating
 [`fff`](https://github.com/dmtrKovalenko/fff) with Emacs through a long-lived
 Rust helper process.
 
+## Version Control
+
+This repository exclusively uses Jujutsu (`jj`) for version control.
+
+- Use `jj status`, `jj diff`, `jj log`, `jj describe`, and other `jj`
+  commands for normal repository work.
+- Do not use Git commands for day-to-day version-control operations in this
+  repo unless the user explicitly asks for a low-level Git recovery or
+  interoperability step.
+
 ## Current Direction
 
 Keep the first implementation process-isolated:
